@@ -75,8 +75,7 @@ def announced():
             title = n.get('name') or ''
             if 'おじレンジャー' in title or 'リスペクト企画' in title:
                 out |= {int(a or b) for a, b in re.findall(r'第\s*(\d+)\s*の戦士|(\d+)\s*番目の戦士', title)}
-        old = [n for n in d.get('contents', []) if (n.get('publishAt') or '9') < '2026-12-24']
-        if d.get('isLastPage') or old:
+        if d.get('isLastPage'):
             return out
     return out
 
