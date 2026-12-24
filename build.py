@@ -4,7 +4,7 @@
 合言葉: 環境変数 OJI_PASS、なければ passphrase.txt(なければ自動で作る。公開の置き場には入れない)。
 巡回リストは合言葉で暗号にしてページに入れる(AES-GCM)。
 """
-import base64, datetime, html, json, os, secrets, time, urllib.request
+import base64, datetime, html, json, os, re, secrets, time, urllib.request
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -12,6 +12,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 HERE = os.path.dirname(os.path.abspath(__file__))
 ME = 'forty_new_life'  # ナタさん
 ITER = 600000
+ANNOUNCED = 17  # 2026-12-25 時点でナタさんが発表済みの番号
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -63,6 +64,23 @@ def text_of(n):
     return ''.join(text_of(c) for c in n.get('children', []))
 
 
+def announced():
+    """ナタさんの記事の題名の「第N の戦士」「N番目の戦士」から、発表済みの番号を拾う"""
+    out = set(range(1, ANNOUNCED + 1))
+    for page in range(1, 30):
+        d = get(f'https://note.com/api/v2/creators/{ME}/contents?kind=note&page={page}')
+        if d is None:
+            raise SystemExit('ナタさんの記事が取れないので、今回は更新しません')
+        for n in d.get('contents', []):
+            title = n.get('name') or ''
+            if 'おじレンジャー' in title or 'リスペクト企画' in title:
+                out |= {int(a or b) for a, b in re.findall(r'第\s*(\d+)\s*の戦士|(\d+)\s*番目の戦士', title)}
+        old = [n for n in d.get('contents', []) if (n.get('publishAt') or '9') < '2026-12-24']
+        if d.get('isLastPage') or old:
+            return out
+    return out
+
+
 def passphrase():
     if os.environ.get('OJI_PASS'):
         return os.environ['OJI_PASS']
@@ -87,7 +105,11 @@ def encrypt(obj, pw):
 e = html.escape
 now = datetime.datetime.now(JST)
 members = json.load(open(os.path.join(HERE, 'members.json'), encoding='utf-8'))
+# 発表前の戦士は、置き場で名前が丸見えにならないように文字を変えてしまってある
+members = [json.loads(base64.b64decode(m['hidden'])) if 'hidden' in m else m for m in members]
 names = {m['urlname'] for m in members}
+out = announced()
+members = [m for m in members if m['no'] in out]
 cards, patrol, missing = [], [], 0
 
 for m in members:
