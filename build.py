@@ -126,7 +126,7 @@ for m in members:
 </li>''')
 
 cards.append(f'''<li class="card empty" data-at="" data-no="{len(members) + 1}"><span class="no">第{len(members) + 1}の戦士</span>
- <div class="seat">？</div><h2>この席、空いてます</h2><p class="who">見ているだけでも大丈夫🌱</p></li>''')
+ <div class="seat">？</div><p class="who">見ているだけでも大丈夫🌱</p></li>''')
 
 # 「入る！」: ナタさんの最近の記事5本のコメントから、まだ戦士でない人
 join, seen = [], set()
