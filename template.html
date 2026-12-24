@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>おじレンジャー 秘密基地</title>
+<style>
+body{margin:0;padding:16px;background:#fdf7ee;color:#3a2f27;font-family:system-ui,"Yu Gothic UI",sans-serif}
+header{text-align:center;margin:8px 0 16px}
+#open{-webkit-tap-highlight-color:transparent;user-select:none}
+h1{margin:0;font-size:clamp(26px,6vw,40px)}
+header p{margin:6px 0 0;font-size:13px}
+header .subtitle{font-size:clamp(17px,4.5vw,24px);font-weight:700;color:#a8641a}
+header .lead{font-size:15px}
+button,input{font:inherit;font-size:14px;border-radius:999px;border:2px solid #e8b86d;padding:6px 14px;background:#fff;color:inherit}
+button{cursor:pointer}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+ul{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{background:#fff;border:2px solid #e8b86d;border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;overflow-wrap:anywhere}
+.card img,.seat{width:80px;height:80px;border-radius:50%;object-fit:cover}
+.seat{display:grid;place-items:center;font-size:34px;background:#f1e9dc}
+.no{font-size:12px;font-weight:700;color:#a8641a}
+.new,.badge{background:#d9534f;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.badge.done{background:#3c8d6e}
+.badge.unknown{background:#999}
+h2{margin:0;font-size:17px}
+.who{margin:0;font-size:12px;opacity:.75}
+.label{font-size:11px;color:#a8641a;margin-top:4px}
+.read,.list a{font-size:13px;color:#1f6f5c;line-height:1.5}
+.prof{font-size:12px;color:#777;margin-top:auto}
+.empty{border-style:dashed}
+#secret{max-width:700px;margin:0 auto 20px;background:#fff;border:2px solid #3c8d6e;border-radius:16px;padding:14px}
+#secret h3{margin:4px 0 8px;font-size:16px}
+.private{margin:0 0 12px;padding:10px 12px;background:#eaf5ef;border-radius:10px;font-size:13px;line-height:1.7}
+.list{margin:0 0 12px;padding:0;display:block}
+.list li{list-style:none;padding:8px 0;border-top:1px solid #eee;font-size:12px;overflow-wrap:anywhere}
+.list li.with{display:flex;gap:10px;align-items:center}
+.list img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.hero{position:relative;max-width:1000px;margin:0 auto}
+.hero img{display:block;width:100%;height:auto;border-radius:16px}
+.hero .ttl{position:absolute;top:6%;left:0;right:0;color:#fff;text-shadow:0 2px 4px #000,0 0 12px #000}
+.hero .ttl .subtitle{color:#ffd58a}
+@media(max-width:700px){.hero .ttl{position:static;color:inherit;text-shadow:none;margin-top:10px}.hero .ttl .subtitle{color:#a8641a}}
+body{background:#1d1216}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(15,6,10,.55),rgba(15,6,10,.55)),url(art/bg.webp) center/cover}
+header>p{color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
+@media(max-width:700px){.hero .ttl{color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}.hero .ttl .subtitle{color:#ffd58a}}
+.card{background:rgba(255,253,248,.93)}
+.hero img{box-shadow:0 6px 24px rgba(0,0,0,.7);border:2px solid #e8b86d;box-sizing:border-box}
+@media(min-width:1200px) and (orientation:landscape){
+ body{padding-right:calc(56.25vh + 16px)}
+ .hero,ul#cards{max-width:none}
+ .hero img{width:100%;height:auto;max-height:48vh;object-fit:cover}
+ .hero .ttl h1{font-size:clamp(40px,3.4vw,64px)}
+ body::before{inset:-30px;background-image:linear-gradient(rgba(15,6,10,.72),rgba(15,6,10,.72)),url(art/bg.webp);filter:blur(12px)}
+ body::after{content:"";position:fixed;right:0;top:0;width:56.25vh;height:100vh;z-index:-1;background:linear-gradient(rgba(15,6,10,.38),rgba(15,6,10,.38)),url(art/bg.webp) center/cover}
+}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="hero"><img src="art/banner.webp" width="2172" height="724" alt="洞窟カフェの長いテーブルと、湯気の立つマグ"><div class="ttl"><h1>おじレンジャー 秘密基<span id="open">地</span></h1>
+<p class="subtitle">洞窟カフェに集いし仲間！</p></div></div>
+<p class="lead">洞窟カフェに、あなたの席ご用意しておきました☕</p>
+<p>ナタ＠40代大人の全力チャレンジさんの「おじレンジャー」の仲間たち<br>更新: __UPDATED__(およそ30分ごとに自動更新)</p>
+<div class="bar"><button id="sort">新しい記事の順にする</button></div>
+<form class="bar" id="form" hidden><input id="pw" type="text" lang="ja" placeholder="合言葉" autocomplete="off"><button>開く</button></form>
+<p id="msg" role="status"></p></header>
+<section id="secret" hidden>
+ <p class="private">🔒 <b>この一覧と「まだ」「コメント済み」の印は、合言葉を入れたあなたの画面にだけ出ています。</b>ほかのメンバーには見えません。<br>画面共有やスクショには気をつけてね。終わったら「閉じる」を押してね。</p>
+ <div class="bar"><button type="button" class="close">🔒 閉じる</button></div>
+ <h3>今日の巡回リスト(まだコメントしていない最新記事)</h3><ul class="list" id="todo"></ul>
+ <h3>コメント済み</h3><ul class="list" id="done"></ul>
+ <h3>「入る！」と書いてくれた人</h3><ul class="list" id="join"></ul>
+ <p class="who">コメントは公開されているものだけを見ています。返信の中だけに書いた分は数えません。</p>
+ <div class="bar"><button type="button" class="close">🔒 閉じる</button></div>
+</section>
+<ul id="cards">
+__CARDS__
+</ul>
+<script>
+const SECRET=__SECRET__;
+const $=id=>document.getElementById(id);
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let byNo=true;
+$('sort').onclick=()=>{
+  byNo=!byNo;
+  const items=[...$('cards').children];
+  items.sort((a,b)=>byNo?a.dataset.no-b.dataset.no:(Date.parse(b.dataset.at)||0)-(Date.parse(a.dataset.at)||0));
+  $('cards').append(...items);
+  $('sort').textContent=byNo?'新しい記事の順にする':'戦士の番号順にする';
+};
+$('open').onclick=()=>{$('form').hidden=!$('form').hidden;$('pw').focus()};
+function row(ul,text,url,sub,icon){
+  const li=document.createElement('li'),box=document.createElement('div'),a=document.createElement('a'),d=document.createElement('div');
+  if(icon){const i=document.createElement('img');i.src=icon;i.alt='';li.append(i);li.className='with';}
+  a.href=url;a.target='_blank';a.rel='noopener';a.textContent=text;d.textContent=sub;box.append(a,d);li.append(box);$(ul).append(li);
+}
+function show(data){
+  for(const id of ['todo','done','join'])$(id).textContent='';
+  for(const p of data.patrol){
+    const d=new Date(p.at);
+    row(p.done===true?'done':'todo',p.title,p.url,p.name+'　'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'　スキ '+p.likes+(p.done===null?'(コメントを確認できませんでした)':''),p.icon);
+    const card=document.querySelector('.card[data-u="'+CSS.escape(p.urlname)+'"] .no');
+    if(card){const b=document.createElement('span');b.className='badge'+(p.done===true?' done':p.done===null?' unknown':'');
+      b.textContent=p.done===true?'コメント済み':p.done===null?'未確認':'まだ';card.append(' ',b);}
+  }
+  for(const j of data.join)row('join',j.name,j.url,j.text);
+  for(const id of ['todo','done','join'])if(!$(id).children.length){const li=document.createElement('li');li.textContent='今はありません';$(id).append(li);}
+  $('secret').hidden=false;$('form').hidden=true;$('msg').textContent='';
+}
+function lock(){
+  $('secret').hidden=true;
+  for(const id of ['todo','done','join'])$(id).textContent='';
+  document.querySelectorAll('.badge').forEach(b=>b.remove());
+  $('pw').value='';$('msg').textContent='';
+  scrollTo(0,0);
+}
+document.querySelectorAll('.close').forEach(b=>b.onclick=lock);
+$('form').onsubmit=async ev=>{
+  ev.preventDefault();
+  $('msg').textContent='確認中…';
+  if(!crypto.subtle){$('msg').textContent='この画面では合言葉を使えません。ブラウザで開いてください';return;}
+  try{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim()),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(SECRET.salt),iterations:SECRET.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(SECRET.iv)},key,bytes(SECRET.ct));
+    show(JSON.parse(new TextDecoder().decode(plain)));
+  }catch(err){$('msg').textContent='合言葉が違うようです';}
+};
+</script>
+</body></html>
