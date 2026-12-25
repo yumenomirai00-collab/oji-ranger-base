@@ -24,7 +24,7 @@ jobs:
       - run: python build.py
         env:
           OJI_PASS: ${{ secrets.OJI_PASS }}
-      - run: mkdir -p _site/art && cp index.html _site/ && cp art/banner.webp art/bg.webp _site/art/
+      - run: mkdir -p _site/art && cp index.html _site/ && cp art/banner.webp art/bg.webp art/og.jpg _site/art/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
